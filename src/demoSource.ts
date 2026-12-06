@@ -86,7 +86,7 @@ export function createDemoSource() {
     const hy = ey - Math.cos(wave) * 120;
     ctx.lineCap = 'round';
     ctx.strokeStyle = body;
-    ctx.lineWidth = 66;
+    ctx.lineWidth = 78;
     ctx.beginPath();
     ctx.moveTo(sx, sy);
     ctx.lineTo(ex, ey);
@@ -94,7 +94,7 @@ export function createDemoSource() {
     ctx.stroke();
     ctx.fillStyle = body;
     ctx.beginPath();
-    ctx.arc(hx, hy, 46, 0, Math.PI * 2);
+    ctx.arc(hx, hy, 54, 0, Math.PI * 2);
     ctx.fill();
 
     // shoulders

@@ -48,7 +48,6 @@ function detectLang(): Lang {
   const n = (navigator.language || '').toLowerCase();
   if (n.startsWith('ru')) return 'ru';
   if (n.startsWith('uz')) return 'uz';
-  if (n.startsWith('en') && brand.langs.includes('en')) return brand.defaultLang;
   return brand.defaultLang;
 }
 
@@ -403,6 +402,7 @@ function openSheet() {
   el.share.hidden = !can;
   el.noShare.hidden = can;
   $('.js-sheet-body').hidden = !can;
+  el.sheet.classList.toggle('no-share', !can);
   el.sheet.hidden = false;
   el.sheetBack.hidden = false;
   requestAnimationFrame(() => {

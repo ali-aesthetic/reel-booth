@@ -167,33 +167,6 @@ function afisha(f: Frame) {
   ctx.fillText(brand.title, 0, 0);
   ctx.restore();
 
-  // Rotating stamp on the photo corner
-  const scx = 600;
-  const scy = 250;
-  const sr = 92;
-  ctx.save();
-  ctx.translate(scx, scy);
-  ctx.beginPath();
-  ctx.arc(0, 0, sr, 0, Math.PI * 2);
-  ctx.fillStyle = C.ink;
-  ctx.fill();
-  ctx.rotate(t * 0.6);
-  ctx.fillStyle = C.paper;
-  ctx.font = `700 19px ${MONO}`;
-  const ring = `${brand.ticker} • ${brand.date} • `;
-  const chars = ring.split('');
-  const step = (Math.PI * 2) / chars.length;
-  for (let i = 0; i < chars.length; i++) {
-    ctx.save();
-    ctx.rotate(i * step);
-    ctx.translate(0, -sr + 24);
-    ctx.textAlign = 'center';
-    ctx.fillText(chars[i], 0, 0);
-    ctx.restore();
-  }
-  ctx.restore();
-  asterisk(ctx, scx, scy, 26, C.signal, -t * 0.9);
-
   // Footer
   ctx.textAlign = 'left';
   ctx.fillStyle = C.ink;
@@ -236,6 +209,33 @@ function afisha(f: Frame) {
       ctx.restore();
     }
   }
+
+  // Rotating stamp on the photo corner
+  const scx = 600;
+  const scy = 250;
+  const sr = 92;
+  ctx.save();
+  ctx.translate(scx, scy);
+  ctx.beginPath();
+  ctx.arc(0, 0, sr, 0, Math.PI * 2);
+  ctx.fillStyle = C.ink;
+  ctx.fill();
+  ctx.rotate(t * 0.6);
+  ctx.fillStyle = C.paper;
+  ctx.font = `700 19px ${MONO}`;
+  const ring = `${brand.ticker} • ${brand.date} • `;
+  const chars = ring.split('');
+  const step = (Math.PI * 2) / chars.length;
+  for (let i = 0; i < chars.length; i++) {
+    ctx.save();
+    ctx.rotate(i * step);
+    ctx.translate(0, -sr + 24);
+    ctx.textAlign = 'center';
+    ctx.fillText(chars[i], 0, 0);
+    ctx.restore();
+  }
+  ctx.restore();
+  asterisk(ctx, scx, scy, 26, C.signal, -t * 0.9);
 }
 
 /* ───────────────────────── CHIPTA (ticket) ───────────────────────── */
