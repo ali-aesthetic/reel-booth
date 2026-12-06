@@ -805,7 +805,7 @@ svg {
 /* ───────── desktop ───────── */
 .desk {
   min-height: 100vh;
-  padding: 28px 56px 40px 104px;
+  padding: 28px 56px 24px 104px;
   position: relative;
   overflow: hidden;
 }
@@ -965,7 +965,7 @@ body.desk-phone .phone {
   top: 50%;
   transform: translate(-50%, -50%);
   width: 400px;
-  height: min(860px, calc(100vh - 40px));
+  height: min(860px, calc(100vh - 72px));
   border-radius: 34px;
   border: 10px solid #26241f;
   box-shadow: 18px 18px 0 var(--signal);
