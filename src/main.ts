@@ -308,8 +308,6 @@ function onRecTap() {
 
 function countdown() {
   state.phase = 'countdown';
-  state.ticket = newTicket();
-  applyTicket();
   updateHint();
   let n = 3;
   const tick = () => {
@@ -543,6 +541,8 @@ $('.js-perm-retry').addEventListener('click', enterBooth);
 $('.js-perm-demo').addEventListener('click', useDemo);
 $('.js-retake').addEventListener('click', async () => {
   el.video.pause();
+  state.ticket = newTicket();
+  applyTicket();
   closeSheet();
   state.phase = 'ready';
   show('booth');
@@ -581,7 +581,7 @@ async function boot() {
   const url = location.origin + location.pathname;
   $$('.js-url').forEach((n) => (n.textContent = url.replace(/^https?:\/\//, '').replace(/\/$/, '')));
   QRCode.toCanvas($<HTMLCanvasElement>('#qr'), url, {
-    width: 220,
+    width: 360,
     margin: 1,
     color: { dark: brand.colors.ink, light: brand.colors.paper },
   }).catch(() => {});

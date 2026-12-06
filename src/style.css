@@ -852,31 +852,31 @@ svg {
   gap: 56px;
   align-items: center;
   max-width: 1180px;
-  margin: 48px auto 0;
+  margin: clamp(16px, 4vh, 48px) auto 0;
 }
 .desk-h1 {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(52px, 6.4vw, 96px);
+  font-size: clamp(48px, min(6.4vw, 10.5vh), 96px);
   line-height: 0.98;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .desk-h1 em {
   font-style: normal;
   color: var(--signal);
 }
 .desk-body {
-  margin-top: 22px;
+  margin-top: 18px;
   font-size: 19px;
   line-height: 1.5;
   color: var(--paper-dim);
   max-width: 44ch;
 }
 .desk-actions {
-  margin-top: 34px;
+  margin-top: clamp(18px, 3.5vh, 34px);
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 .qr-ticket {
@@ -890,7 +890,7 @@ svg {
 .qr-ticket::after {
   content: '';
   position: absolute;
-  left: 236px;
+  left: 196px;
   width: 22px;
   height: 22px;
   border-radius: 999px;
@@ -904,8 +904,8 @@ svg {
   bottom: -11px;
 }
 #qr {
-  width: 220px;
-  height: 220px;
+  width: 180px;
+  height: 180px;
   margin: 8px;
   display: block;
 }
@@ -915,7 +915,7 @@ svg {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-width: 150px;
+  min-width: 140px;
 }
 .qr-no {
   font-family: var(--display);
@@ -930,7 +930,7 @@ svg {
   color: #4a4740;
 }
 .fine {
-  margin-top: 30px;
+  margin-top: 22px;
   font-family: var(--mono);
   font-size: 12px;
   color: var(--paper-dim);
@@ -942,7 +942,7 @@ svg {
 }
 .desk-preview canvas {
   display: block;
-  width: min(340px, 28vw);
+  width: min(340px, 28vw, 40vh);
   aspect-ratio: 9 / 16;
   height: auto;
   border-radius: 18px;
