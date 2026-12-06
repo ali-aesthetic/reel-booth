@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E0E0C" />
+    <meta name="description" content="Видеобудка для мероприятий: гость снимает ролик в вашей рамке и сам выкладывает его. Работает в браузере телефона." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Видеобудка · как это работает</title>
+  </head>
+  <body class="pitch">
+    <header class="p-top">
+      <div class="mark"><img src="/logo.svg" alt="" width="28" height="28" /><span class="brand-word">SAYL</span></div>
+      <a class="p-toplink" href="/">Открыть демо <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main>
+      <section class="p-hero">
+        <p class="kicker">Видеобудка для мероприятий</p>
+        <h1>Гость снимает ролик в вашей рамке и&nbsp;сам выкладывает его к&nbsp;себе</h1>
+        <p class="p-lead">
+          Это страница в браузере телефона. Гость сканирует QR, снимается 5–15 секунд и получает вертикальный ролик с вашим брендом.
+          Приложение не нужно.
+        </p>
+        <div class="p-reels" aria-label="Шесть рамок"></div>
+      </section>
+
+      <section class="p-sec">
+        <h2><span class="p-no">01</span>Как это работает на площадке</h2>
+        <ol class="p-steps">
+          <li>
+            <b>QR на стойке</b>
+            <span>Ставите табличку или экран с кодом. Гость наводит на него камеру телефона.</span>
+          </li>
+          <li>
+            <b>Съёмка</b>
+            <span>Гость выбирает рамку, пишет имя и жмёт запись. Отсчёт 3-2-1, потом до 15 секунд.</span>
+          </li>
+          <li>
+            <b>Публикация</b>
+            <span>Ролик готов сразу. Кнопка «Поделиться» открывает Instagram, TikTok или Telegram, а подпись с хэштегом уже скопирована.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="p-sec">
+        <h2><span class="p-no">02</span>Что меняется под бренд</h2>
+        <dl class="p-grid">
+          <div>
+            <dt>Бренд</dt>
+            <dd>Логотип, цвета, шрифт, название, дата и хэштег.</dd>
+          </div>
+          <div>
+            <dt>Рамки</dt>
+            <dd>Шесть готовых: афиша, билет, кадр, табло, плёнка, стикеры. Свою рамку под кампанию тоже можно нарисовать.</dd>
+          </div>
+          <div>
+            <dt>Музыка</dt>
+            <dd>Три трека написаны специально для будки, чужих прав в них нет. Можно поставить свой, если права на него у вас есть.</dd>
+          </div>
+          <div>
+            <dt>Языки</dt>
+            <dd>Узбекский, русский, английский. Будка берёт язык телефона, гость может переключить его одной кнопкой.</dd>
+          </div>
+          <div>
+            <dt>Подпись к посту</dt>
+            <dd>Ваш текст на каждом языке. Номер билета подставляется сам, так что у каждого гостя ролик свой.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="p-sec">
+        <h2><span class="p-no">03</span>Что нужно от вас</h2>
+        <ul class="p-need">
+          <li>Логотип в SVG или PNG</li>
+          <li>Цвета и шрифт бренда, если они есть</li>
+          <li>Название, дата и хэштег кампании</li>
+          <li>Текст подписи к посту на нужных языках</li>
+          <li>Свой трек, если хотите, и права на него</li>
+          <li>Место для QR на площадке: табличка, экран или наклейки на столах</li>
+        </ul>
+      </section>
+
+      <section class="p-sec p-private">
+        <h2><span class="p-no">04</span>Почему это приватно</h2>
+        <p>
+          Ролик собирается прямо в телефоне гостя. Видео не загружается на сервер, и мы его не храним. Регистрации нет, телефон и почту
+          мы не спрашиваем. Публикует гость сам, в свой аккаунт.
+        </p>
+        <p class="p-tech">
+          Файл MP4 (H.264), 720×1280: такой формат просят Instagram и TikTok. Работает в Safari на iPhone и в Chrome на Android. На компьютере
+          будка показывает QR и демо.
+        </p>
+      </section>
+
+      <section class="p-cta">
+        <div class="p-cta-copy">
+          <h2>Снимите ролик сами</h2>
+          <p>Займёт минуту. С компьютера наведите камеру телефона на код.</p>
+          <a class="btn btn-signal" href="/">Открыть демо</a>
+        </div>
+        <div class="qr-ticket p-qr">
+          <canvas id="pqr" width="360" height="360" aria-label="QR на демо"></canvas>
+          <div class="qr-stub">
+            <span class="qr-no">№ 0001</span>
+            <span class="qr-url js-purl"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="p-foot">SAYL — вымышленная кампания для демо. Здесь будет ваш бренд.</footer>
+    <script type="module" src="/src/pitch.ts"></script>
+  </body>
+</html>

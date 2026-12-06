@@ -39,14 +39,42 @@ export const brand = {
   langs: ['uz', 'ru', 'en'] as Lang[],
 };
 
-export type TemplateId = 'afisha' | 'chipta' | 'kadr';
+export type TemplateId = 'afisha' | 'chipta' | 'kadr' | 'lenta' | 'tablo' | 'stiker';
 
 /** Templates shown in the picker, in order. Names per language. */
 export const templates: { id: TemplateId; name: Record<Lang, string> }[] = [
   { id: 'afisha', name: { ru: 'Афиша', uz: 'Afisha', en: 'Poster' } },
   { id: 'chipta', name: { ru: 'Билет', uz: 'Chipta', en: 'Ticket' } },
   { id: 'kadr', name: { ru: 'Кадр', uz: 'Kadr', en: 'Frame' } },
+  { id: 'tablo', name: { ru: 'Табло', uz: 'Tablo', en: 'Board' } },
+  { id: 'lenta', name: { ru: 'Плёнка', uz: 'Lenta', en: 'Film' } },
+  { id: 'stiker', name: { ru: 'Стикеры', uz: 'Stikerlar', en: 'Stickers' } },
 ];
+
+/**
+ * Music beds in /public/music. Made for this booth in code (scripts/make-music.mjs), no samples,
+ * no copyrighted songs. Add your own: any mp3/m4a, about 20 s, it loops.
+ */
+export type MusicId = 'none' | 'bozor' | 'neon' | 'kech';
+export const music: { id: MusicId; file: string | null; name: Record<Lang, string> }[] = [
+  { id: 'none', file: null, name: { ru: 'Без музыки', uz: 'Musiqasiz', en: 'No music' } },
+  { id: 'bozor', file: '/music/bozor.mp3', name: { ru: 'Базар', uz: 'Bozor', en: 'Bazaar' } },
+  { id: 'neon', file: '/music/neon.mp3', name: { ru: 'Неон', uz: 'Neon', en: 'Neon' } },
+  { id: 'kech', file: '/music/kech.mp3', name: { ru: 'Вечер', uz: 'Kechqurun', en: 'Evening' } },
+];
+/** Music picked when the booth opens. 'none' keeps only the voice. */
+export const defaultMusic: MusicId = 'bozor';
+/** How loud the music sits under the voice, 0..1. */
+export const musicLevel = 0.42;
+
+/**
+ * Post caption the visitor copies. {no} = ticket number, {name} = name on the reel (or nothing).
+ */
+export const captions: Record<Lang, string> = {
+  ru: 'Мой ролик из видеобудки SAYL. Городской фестиваль, 20.12.2026. Билет № {no} {hashtag}',
+  uz: 'SAYL videobudkasidagi rolikim. Shahar festivali, 20.12.2026. Chipta № {no} {hashtag}',
+  en: 'My reel from the SAYL video booth. City festival, 20.12.2026. Ticket № {no} {hashtag}',
+};
 
 /** Every word the visitor sees. */
 export const texts = {
@@ -65,7 +93,7 @@ export const texts = {
     deniedBody: 'Откройте настройки сайта в браузере и разрешите камеру. Или посмотрите, как это работает, без неё.',
     retry: 'Попробовать ещё раз',
     demo: 'Демо без камеры',
-    demoBadge: 'Демо: вместо камеры заставка',
+    demoBadge: 'Демо: заставка вместо камеры',
     hint: 'Жмите. Будет отсчёт 3-2-1',
     min: 'Ещё немного',
     stopHint: 'Нажмите, чтобы закончить',
@@ -79,13 +107,10 @@ export const texts = {
     sound: 'Звук',
     sheetTitle: 'Выложить ролик',
     ticket: 'Билет',
-    sheetBody: 'Откроется меню телефона. Выберите Instagram, TikTok или Telegram. Публикуете вы сами, мы ничего не отправляем.',
-    shareBtn: 'Открыть меню «Поделиться»',
+    sheetBody: 'Публикуете вы сами. Мы ничего не загружаем и не отправляем.',
+    shareBtn: 'Поделиться видео',
     saveBtn: 'Сохранить видео',
-    noShare: 'Этот браузер не умеет делиться файлом. Сохраните видео и выложите из галереи:',
-    howIg: 'Instagram: + → Reels → видео из галереи',
-    howTt: 'TikTok: + → Загрузить → видео',
-    howTg: 'Telegram: чат или канал → скрепка → Галерея',
+    noShare: 'Этот браузер не умеет делиться файлом. Сохраните видео и выложите из галереи.',
     saved: 'Видео сохранено',
     desktopTitleA: 'Будка',
     desktopTitleB: 'живёт в телефоне',
@@ -94,6 +119,30 @@ export const texts = {
     fictional: 'SAYL — вымышленная кампания для демо',
     formatNote: 'Этот браузер пишет WebM. Instagram на iPhone может его не принять. Лучше снимать в Safari или Chrome.',
     camError: 'Камера не запустилась.',
+    nameLabel: 'Имя на ролике',
+    namePh: 'Например, Лола и Тимур',
+    optional: 'можно пропустить',
+    music: 'Музыка',
+    musicOn: 'Музыка: {name}',
+    preview: 'Послушать',
+    deniedIos: 'Нажмите «аА» слева от адреса → Настройки веб-сайта → Камера → Разрешить. Потом нажмите «Попробовать ещё раз».',
+    deniedAndroid: 'Нажмите на значок слева от адреса → Разрешения → Камера. Потом нажмите «Попробовать ещё раз».',
+    lowLight: 'Темновато. Встаньте лицом к свету',
+    rotate: 'Поверните телефон вертикально',
+    captionTitle: 'Подпись к посту',
+    copyCaption: 'Скопировать',
+    copied: 'Подпись скопирована',
+    sharedCopied: 'Подпись уже скопирована. Вставьте её в описание',
+    howTitle: 'Как выложить',
+    igShare: 'Поделиться → Instagram → Reels',
+    igSave: 'Instagram → + → Reels → видео из галереи',
+    ttShare: 'Поделиться → TikTok',
+    ttSave: 'TikTok → + → Загрузить → видео',
+    tgShare: 'Поделиться → Telegram → чат или канал',
+    tgSave: 'Telegram → скрепка → Галерея → видео',
+    pasteCaption: 'Вставьте подпись в описание',
+    publish: 'Опубликуйте',
+    pitchLink: 'Для агентства: как это работает',
   },
   uz: {
     kicker: 'Videobudka',
@@ -124,13 +173,10 @@ export const texts = {
     sound: 'Ovoz',
     sheetTitle: 'Rolikni joylash',
     ticket: 'Chipta',
-    sheetBody: 'Telefon menyusi ochiladi. Instagram, TikTok yoki Telegramni tanlang. Joylashni oʻzingiz bosasiz, biz hech narsa yubormaymiz.',
-    shareBtn: '«Ulashish» menyusini ochish',
+    sheetBody: 'Joylashni oʻzingiz bosasiz. Biz hech narsani yuklamaymiz va yubormaymiz.',
+    shareBtn: 'Videoni ulashish',
     saveBtn: 'Videoni saqlash',
-    noShare: 'Bu brauzer faylni ulasha olmaydi. Videoni saqlang va galereyadan joylang:',
-    howIg: 'Instagram: + → Reels → galereyadagi video',
-    howTt: 'TikTok: + → Yuklash → video',
-    howTg: 'Telegram: chat yoki kanal → qisqich → Galereya',
+    noShare: 'Bu brauzer faylni ulasha olmaydi. Videoni saqlang va galereyadan joylang.',
     saved: 'Video saqlandi',
     desktopTitleA: 'Budka',
     desktopTitleB: 'telefonda ishlaydi',
@@ -139,6 +185,30 @@ export const texts = {
     fictional: 'SAYL — demo uchun oʻylab topilgan kampaniya',
     formatNote: "Bu brauzer WebM yozadi. iPhone'dagi Instagram uni qabul qilmasligi mumkin. Safari yoki Chrome'da oling.",
     camError: 'Kamera ishga tushmadi.',
+    nameLabel: 'Rolikdagi ism',
+    namePh: 'Masalan, Lola va Temur',
+    optional: 'ixtiyoriy',
+    music: 'Musiqa',
+    musicOn: 'Musiqa: {name}',
+    preview: 'Tinglash',
+    deniedIos: 'Manzil chapidagi «aA» belgisini bosing → Veb-sayt sozlamalari → Kamera → Ruxsat. Keyin «Yana urinib koʻrish»ni bosing.',
+    deniedAndroid: 'Manzil chapidagi belgini bosing → Ruxsatlar → Kamera. Keyin «Yana urinib koʻrish»ni bosing.',
+    lowLight: 'Biroz qorongʻi. Yorugʻlikka yuzlanib turing',
+    rotate: 'Telefonni tik holatda tuting',
+    captionTitle: 'Post uchun izoh',
+    copyCaption: 'Nusxalash',
+    copied: 'Izoh nusxalandi',
+    sharedCopied: 'Izoh nusxalandi. Uni tavsifga qoʻying',
+    howTitle: 'Qanday joylash',
+    igShare: 'Ulashish → Instagram → Reels',
+    igSave: 'Instagram → + → Reels → galereyadagi video',
+    ttShare: 'Ulashish → TikTok',
+    ttSave: 'TikTok → + → Yuklash → video',
+    tgShare: 'Ulashish → Telegram → chat yoki kanal',
+    tgSave: 'Telegram → qisqich → Galereya → video',
+    pasteCaption: 'Izohni tavsifga qoʻying',
+    publish: 'Joylang',
+    pitchLink: 'Agentlik uchun: qanday ishlaydi',
   },
   en: {
     kicker: 'Video booth',
@@ -169,13 +239,10 @@ export const texts = {
     sound: 'Sound',
     sheetTitle: 'Post your reel',
     ticket: 'Ticket',
-    sheetBody: "Your phone's share menu opens. Pick Instagram, TikTok or Telegram. You tap post yourself. We send nothing.",
-    shareBtn: 'Open the share menu',
+    sheetBody: 'You post it yourself. We upload and send nothing.',
+    shareBtn: 'Share the video',
     saveBtn: 'Save video',
-    noShare: "This browser can't share files. Save the video and post it from your gallery:",
-    howIg: 'Instagram: + → Reels → video from gallery',
-    howTt: 'TikTok: + → Upload → video',
-    howTg: 'Telegram: chat or channel → paperclip → Gallery',
+    noShare: "This browser can't share files. Save the video and post it from your gallery.",
     saved: 'Video saved',
     desktopTitleA: 'The booth',
     desktopTitleB: 'lives on your phone',
@@ -184,6 +251,30 @@ export const texts = {
     fictional: 'SAYL is a made-up campaign for this demo',
     formatNote: 'This browser records WebM. Instagram on iPhone may refuse it. Film in Safari or Chrome instead.',
     camError: "The camera didn't start.",
+    nameLabel: 'Name on the reel',
+    namePh: 'e.g. Lola & Timur',
+    optional: 'optional',
+    music: 'Music',
+    musicOn: 'Music: {name}',
+    preview: 'Listen',
+    deniedIos: 'Tap "aA" left of the address → Website Settings → Camera → Allow. Then tap "Try again".',
+    deniedAndroid: 'Tap the icon left of the address → Permissions → Camera. Then tap "Try again".',
+    lowLight: 'A bit dark. Face the light',
+    rotate: 'Turn your phone upright',
+    captionTitle: 'Post caption',
+    copyCaption: 'Copy',
+    copied: 'Caption copied',
+    sharedCopied: 'Caption copied. Paste it into the description',
+    howTitle: 'How to post',
+    igShare: 'Share → Instagram → Reels',
+    igSave: 'Instagram → + → Reels → video from gallery',
+    ttShare: 'Share → TikTok',
+    ttSave: 'TikTok → + → Upload → video',
+    tgShare: 'Share → Telegram → a chat or channel',
+    tgSave: 'Telegram → paperclip → Gallery → video',
+    pasteCaption: 'Paste the caption into the description',
+    publish: 'Post it',
+    pitchLink: 'For the agency: how it works',
   },
 } satisfies Record<Lang, Record<string, string>>;
 

@@ -14,7 +14,10 @@
       <div class="desk-strip" aria-hidden="true"><span class="desk-strip-text"></span></div>
       <header class="desk-top">
         <div class="mark"><img src="/logo.svg" alt="" width="28" height="28" /><span class="brand-word"></span></div>
-        <div class="langs" role="group" aria-label="Language"></div>
+        <div class="desk-top-r">
+          <a class="desk-pitch" href="/pitch"><span data-t="pitchLink"></span> <span aria-hidden="true">→</span></a>
+          <div class="langs" role="group" aria-label="Language"></div>
+        </div>
       </header>
       <div class="desk-grid">
         <div class="desk-copy">
@@ -40,7 +43,9 @@
       </div>
     </section>
 
-    <button class="desk-back js-desk-back" type="button" hidden aria-label="Back">←</button>
+    <button class="desk-back js-desk-back" type="button" hidden aria-label="Back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+    </button>
 
     <!-- The booth (phone) -->
     <main id="phone" class="phone">
@@ -54,8 +59,17 @@
           <p class="kicker"><span data-t="kicker"></span> · <span class="js-date"></span></p>
           <h1 class="hero"><span data-t="heroA"></span><br /><span class="js-heroB"></span></h1>
           <p class="sub" data-t="sub"></p>
-          <div class="pick-head"><span data-t="pick"></span><span class="pick-count">3</span></div>
+          <div class="pick-head"><span data-t="pick"></span><span class="pick-count js-pick-count"></span></div>
           <div class="picker" role="radiogroup"></div>
+
+          <label class="field">
+            <span class="field-head"><span data-t="nameLabel"></span><i data-t="optional"></i></span>
+            <input class="name-input js-name" type="text" maxlength="22" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" />
+          </label>
+          <div class="field">
+            <span class="field-head"><span data-t="music"></span></span>
+            <div class="tracks js-tracks" role="radiogroup"></div>
+          </div>
         </div>
         <footer class="home-cta">
           <button class="btn btn-signal js-open" type="button">
@@ -83,7 +97,11 @@
             <span class="demo-badge js-demo-badge" data-t="demoBadge" hidden></span>
           </div>
         </div>
-        <div class="count js-count" aria-live="assertive"></div>
+        <div class="count js-count" aria-live="assertive">
+          <svg class="count-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" /></svg>
+          <span class="count-n js-count-n"></span>
+        </div>
+        <div class="flash js-flash" aria-hidden="true"></div>
         <div class="booth-bottom">
           <div class="controls">
             <button class="icon-btn icon-btn-lg js-next-tpl" type="button" data-aria="nextTpl">
@@ -93,7 +111,7 @@
               <svg class="rec-ring" viewBox="0 0 100 100" aria-hidden="true">
                 <circle class="rec-track" cx="50" cy="50" r="46" />
                 <circle class="rec-prog" cx="50" cy="50" r="46" />
-                <line class="rec-min" x1="50" y1="0" x2="50" y2="9" />
+                <line class="rec-min" x1="50" y1="0" x2="50" y2="11" />
               </svg>
               <span class="rec-core"></span>
             </button>
@@ -119,15 +137,16 @@
 
       <!-- 3. Preview -->
       <section id="preview" class="screen preview" hidden>
-        <video class="js-video" playsinline muted loop autoplay></video>
+        <video class="js-video" playsinline webkit-playsinline muted loop autoplay></video>
         <div class="preview-top">
           <div class="done">
             <span class="done-title" data-t="doneTitle"></span>
             <span class="done-no">№ <span class="js-ticket"></span></span>
           </div>
-          <button class="icon-btn js-sound" type="button" data-aria="sound" aria-pressed="false">
+          <button class="sound-btn js-sound" type="button" aria-pressed="false">
             <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
             <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+            <span data-t="sound"></span>
           </button>
         </div>
         <div class="preview-bottom">
@@ -150,7 +169,18 @@
             </button>
           </div>
           <p class="sheet-ticket"><span data-t="ticket"></span> № <span class="js-ticket"></span> · <span class="js-size"></span></p>
-          <p class="sheet-body js-sheet-body" data-t="sheetBody"></p>
+
+          <div class="cap">
+            <div class="cap-head">
+              <span data-t="captionTitle"></span>
+              <button class="cap-copy js-copy" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="js-copy-label" data-t="copyCaption"></span>
+              </button>
+            </div>
+            <p class="cap-text js-cap-text"></p>
+          </div>
+
           <p class="sheet-note js-noshare" data-t="noShare" hidden></p>
           <button class="btn btn-ink js-share" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
@@ -160,15 +190,28 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
             <span data-t="saveBtn"></span>
           </a>
-          <ol class="steps">
-            <li data-t="howIg"></li>
-            <li data-t="howTt"></li>
-            <li data-t="howTg"></li>
-          </ol>
+
+          <div class="how">
+            <div class="how-head">
+              <span data-t="howTitle"></span>
+              <div class="how-tabs" role="tablist">
+                <button type="button" role="tab" class="on" data-app="ig" aria-selected="true">Instagram</button>
+                <button type="button" role="tab" data-app="tt" aria-selected="false">TikTok</button>
+                <button type="button" role="tab" data-app="tg" aria-selected="false">Telegram</button>
+              </div>
+            </div>
+            <ol class="steps js-steps"></ol>
+          </div>
           <p class="sheet-warn js-format" data-t="formatNote" hidden></p>
+          <p class="sheet-fine js-sheet-body" data-t="sheetBody"></p>
         </div>
         <div class="toast js-toast" role="status" hidden></div>
       </section>
+
+      <div class="rotate" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        <p data-t="rotate"></p>
+      </div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
