@@ -77,12 +77,14 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
           <span class="chip js-tpl-name"></span>
-          <span class="demo-badge js-demo-badge" data-t="demoBadge" hidden></span>
+          <div class="status">
+            <p class="timer js-timer">00:00 <span>/ 00:15</span></p>
+            <p class="hint js-hint"></p>
+            <span class="demo-badge js-demo-badge" data-t="demoBadge" hidden></span>
+          </div>
         </div>
         <div class="count js-count" aria-live="assertive"></div>
         <div class="booth-bottom">
-          <p class="hint js-hint"></p>
-          <p class="timer js-timer">00:00 <span>/ 00:15</span></p>
           <div class="controls">
             <button class="icon-btn icon-btn-lg js-next-tpl" type="button" data-aria="nextTpl">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="11" height="15" rx="1.5"/><path d="M18 7h1.5A1.5 1.5 0 0 1 21 8.5v11a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 10 19.5V21"/></svg>
