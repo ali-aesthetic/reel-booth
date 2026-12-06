@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E0E0C" />
+    <meta name="description" content="Videobudka: 15 soniyalik rolik, telefonda. Video telefondan chiqmaydi." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>SAYL · Videobudka</title>
+  </head>
+  <body>
+    <!-- Desktop: open on phone -->
+    <section id="desk" class="desk" hidden>
+      <div class="desk-strip" aria-hidden="true"><span class="desk-strip-text"></span></div>
+      <header class="desk-top">
+        <div class="mark"><img src="/logo.svg" alt="" width="28" height="28" /><span class="brand-word"></span></div>
+        <div class="langs" role="group" aria-label="Language"></div>
+      </header>
+      <div class="desk-grid">
+        <div class="desk-copy">
+          <p class="kicker"><span data-t="kicker"></span> · <span class="js-date"></span></p>
+          <h1 class="desk-h1"><span data-t="desktopTitleA"></span><br /><em data-t="desktopTitleB"></em></h1>
+          <p class="desk-body" data-t="desktopBody"></p>
+          <div class="desk-actions">
+            <div class="qr-ticket">
+              <canvas id="qr" width="220" height="220" aria-label="QR"></canvas>
+              <div class="qr-stub">
+                <span class="qr-no">№ <span class="js-ticket"></span></span>
+                <span class="qr-url js-url"></span>
+              </div>
+            </div>
+            <button class="btn btn-ghost js-desk-demo" type="button"><span data-t="desktopDemo"></span></button>
+          </div>
+          <p class="fine" data-t="fictional"></p>
+        </div>
+        <figure class="desk-preview">
+          <canvas id="deskCanvas" width="360" height="640"></canvas>
+          <figcaption class="js-desk-cap"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <button class="desk-back js-desk-back" type="button" hidden aria-label="Back">←</button>
+
+    <!-- The booth (phone) -->
+    <main id="phone" class="phone">
+      <!-- 1. Home -->
+      <section id="home" class="screen home">
+        <header class="top">
+          <div class="mark"><img src="/logo.svg" alt="" width="28" height="28" /><span class="brand-word"></span></div>
+          <div class="langs" role="group" aria-label="Language"></div>
+        </header>
+        <div class="home-body">
+          <p class="kicker"><span data-t="kicker"></span> · <span class="js-date"></span></p>
+          <h1 class="hero"><span data-t="heroA"></span><br /><span class="js-heroB"></span></h1>
+          <p class="sub" data-t="sub"></p>
+          <div class="pick-head"><span data-t="pick"></span><span class="pick-count">3</span></div>
+          <div class="picker" role="radiogroup"></div>
+        </div>
+        <footer class="home-cta">
+          <button class="btn btn-signal js-open" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <span data-t="open"></span>
+          </button>
+          <p class="privacy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span data-t="privacy"></span>
+          </p>
+        </footer>
+      </section>
+
+      <!-- 2. Booth -->
+      <section id="booth" class="screen booth" hidden>
+        <canvas id="stage" width="720" height="1280"></canvas>
+        <div class="booth-top">
+          <button class="icon-btn js-close" type="button" data-aria="close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <span class="chip js-tpl-name"></span>
+          <span class="demo-badge js-demo-badge" data-t="demoBadge" hidden></span>
+        </div>
+        <div class="count js-count" aria-live="assertive"></div>
+        <div class="booth-bottom">
+          <p class="hint js-hint"></p>
+          <p class="timer js-timer">00:00 <span>/ 00:15</span></p>
+          <div class="controls">
+            <button class="icon-btn icon-btn-lg js-next-tpl" type="button" data-aria="nextTpl">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="11" height="15" rx="1.5"/><path d="M18 7h1.5A1.5 1.5 0 0 1 21 8.5v11a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 10 19.5V21"/></svg>
+            </button>
+            <button class="rec js-rec" type="button" aria-label="REC">
+              <svg class="rec-ring" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="rec-track" cx="50" cy="50" r="46" />
+                <circle class="rec-prog" cx="50" cy="50" r="46" />
+                <line class="rec-min" x1="50" y1="0" x2="50" y2="9" />
+              </svg>
+              <span class="rec-core"></span>
+            </button>
+            <button class="icon-btn icon-btn-lg js-flip" type="button" data-aria="flip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>
+            </button>
+          </div>
+        </div>
+        <!-- camera permission / error -->
+        <div class="overlay js-perm" hidden>
+          <div class="overlay-card">
+            <h2 class="js-perm-title"></h2>
+            <p class="js-perm-body"></p>
+            <button class="btn btn-signal js-perm-retry" type="button"><span data-t="retry"></span></button>
+            <button class="btn btn-ghost js-perm-demo" type="button"><span data-t="demo"></span></button>
+          </div>
+        </div>
+        <div class="overlay making js-making" hidden>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p data-t="making"></p>
+        </div>
+      </section>
+
+      <!-- 3. Preview -->
+      <section id="preview" class="screen preview" hidden>
+        <video class="js-video" playsinline muted loop autoplay></video>
+        <div class="preview-top">
+          <div class="done">
+            <span class="done-title" data-t="doneTitle"></span>
+            <span class="done-no">№ <span class="js-ticket"></span></span>
+          </div>
+          <button class="icon-btn js-sound" type="button" data-aria="sound" aria-pressed="false">
+            <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+            <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+          </button>
+        </div>
+        <div class="preview-bottom">
+          <button class="btn btn-ghost js-retake" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span data-t="retake"></span>
+          </button>
+          <button class="btn btn-signal js-share-open" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+            <span data-t="share"></span>
+          </button>
+        </div>
+
+        <div class="sheet-back js-sheet-back" hidden></div>
+        <div class="sheet js-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+          <div class="sheet-head">
+            <h2 id="sheetTitle" data-t="sheetTitle"></h2>
+            <button class="icon-btn icon-btn-ink js-sheet-close" type="button" data-aria="close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <p class="sheet-ticket"><span data-t="ticket"></span> № <span class="js-ticket"></span> · <span class="js-size"></span></p>
+          <p class="sheet-body js-sheet-body" data-t="sheetBody"></p>
+          <button class="btn btn-ink js-share" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+            <span data-t="shareBtn"></span>
+          </button>
+          <a class="btn btn-ink-ghost js-save" href="#" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span data-t="saveBtn"></span>
+          </a>
+          <p class="sheet-note js-noshare" data-t="noShare" hidden></p>
+          <ol class="steps">
+            <li data-t="howIg"></li>
+            <li data-t="howTt"></li>
+            <li data-t="howTg"></li>
+          </ol>
+          <p class="sheet-warn js-format" data-t="formatNote" hidden></p>
+        </div>
+        <div class="toast js-toast" role="status" hidden></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
